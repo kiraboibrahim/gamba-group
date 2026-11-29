@@ -1,0 +1,30 @@
+---
+import { url } from '../lib/url';
+import { visibleAlbums, albumPath } from '../data/gallery';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+---
+
+<nav class="mt-10 flex flex-wrap gap-2" aria-label="Albums">
+  {
+    visibleAlbums.map((album) => (
+      <a
+        href={albumPath(album)}
+        class:list={[
+          'rounded-full border px-5 py-2.5 text-sm font-medium transition-colors',
+          album.slug === current
+            ? 'border-gold-500 bg-gold-500 text-ink-950'
+            : 'border-white/15 text-white/75 hover:border-white/40 hover:text-white',
+        ]}
+        aria-current={album.slug === current ? 'page' : undefined}
+      >
+        {album.title}
+        {album.photos.length > 0 && <span class="ml-1.5 opacity-70">{album.photos.length}</span>}
+      </a>
+    ))
+  }
+</nav>

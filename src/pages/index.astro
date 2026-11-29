@@ -1,0 +1,324 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Globe from '../components/Globe.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CompanyCard from '../components/CompanyCard.astro';
+import DivisionTile from '../components/DivisionTile.astro';
+import TeamCard from '../components/TeamCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, whatsappLink } from '../data/site';
+import { companies, companiesByCountry, placesList } from '../data/companies';
+import { divisions } from '../data/divisions';
+import { team } from '../data/team';
+import { albums, visibleAlbums, albumPath } from '../data/gallery';
+
+const facts = [
+  { value: site.founded, label: 'Founded' },
+  { value: companies.length, label: 'Companies' },
+  { value: divisions.length, label: 'Divisions' },
+  { value: companiesByCountry.length, label: 'Countries & regions' },
+];
+
+// Mining and Humanitarian take two columns so the ten tiles fill four even rows.
+const featured = new Set(['mining', 'humanitarian']);
+const [founder] = team;
+const leaders = team.slice(0, 3);
+const humanitarian = albums.find((album) => album.slug === 'humanitarian')!;
+const foundations = companies.filter((company) => company.division === 'humanitarian');
+const values = [
+  { title: 'Customer first', text: 'We put customers’ needs first and go beyond assistance.' },
+  { title: 'Quality at optimal cost', text: 'A rare balance, achieved through prudent management.' },
+  { title: 'Growing together', text: 'A community of the best consumers and customers.' },
+];
+---
+
+<Layout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-ink-950 text-white">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="container-page relative grid items-center gap-10 pt-16 pb-12 lg:grid-cols-[1.15fr_0.85fr] lg:pt-24">
+      <div>
+        <p class="eyebrow text-gold-400" data-reveal>Since {site.founded} · {companiesByCountry.length} countries & regions</p>
+        <h1
+          class="display mt-6 text-[2.75rem] leading-[1.05] text-white sm:text-6xl xl:text-7xl"
+          data-reveal
+          style="--reveal-delay: 80ms"
+        >
+          Your <em class="text-gold-400">trusted</em> business partner
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80" data-reveal style="--reveal-delay: 160ms">
+          A family of companies in mining, petroleum, food, real estate, construction, transport, healthcare,
+          finance, tourism and humanitarian work, across {placesList}.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--reveal-delay: 240ms">
+          <a href={url('/contact')} class="btn-gold">Work with us <Icon name="ArrowRight" class="size-4" /></a>
+          <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-ghost">
+            <Icon name="MessageCircle" class="size-4" /> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-reveal style="--reveal-delay: 200ms">
+        <Globe />
+        <ul class="absolute inset-0 hidden sm:block" aria-label="Where we operate">
+          {
+            site.regions.map((region, index) => {
+              const spots = ['top-[14%] left-[4%]', 'top-[8%] right-[10%]', 'top-[46%] -right-[2%]', 'bottom-[14%] right-[18%]', 'bottom-[20%] left-[2%]'];
+              return (
+                <li
+                  class:list={[
+                    'absolute flex items-center gap-2 rounded-full border border-white/15 bg-ink-900/90 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur',
+                    spots[index],
+                  ]}
+                >
+                  <span class="size-1.5 rounded-full bg-gold-400" />
+                  {region}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="container-page relative">
+      <dl class="grid grid-cols-2 border-t border-white/10 md:grid-cols-4">
+        {
+          facts.map((fact, index) => (
+            <div
+              class:list={['flex flex-col-reverse py-7 md:px-8', index > 0 && 'md:border-l md:border-white/10', index % 2 === 1 && 'max-md:pl-6 max-md:border-l max-md:border-white/10']}
+              data-reveal
+              style={`--reveal-delay: ${index * 80}ms`}
+            >
+              <dt class="mt-1 text-sm font-medium text-white/75">{fact.label}</dt>
+              <dd class="display text-4xl text-white sm:text-5xl">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Companies -->
+  <section class="py-20 sm:py-24">
+    <div class="container-page">
+      <SectionHeading eyebrow="Group companies" title="The companies of <em class='text-gold-700'>GAMBA GROUP</em>">
+        Each company is run by its own team on the ground, backed by the experience and standards of the whole
+        group.
+      </SectionHeading>
+      <div class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:grid-cols-4" data-reveal>
+        {companies.map((company, index) => <CompanyCard company={company} index={index} />)}
+        <a
+          href={url('/contact')}
+          class="group flex flex-col justify-between gap-6 bg-gold-100 p-6 transition-colors hover:bg-gold-400 col-span-2"
+        >
+          <span class="text-sm font-bold text-gold-700 group-hover:text-ink-950">Partner</span>
+          <span>
+            <span class="display block text-xl text-ink-950">Partner with the group</span>
+            <span class="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-ink-950">
+              Get in touch <Icon name="ArrowRight" class="size-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where we operate -->
+  <section class="border-t border-line py-20 sm:py-24">
+    <div class="container-page">
+      <SectionHeading eyebrow="Where we operate" title="Companies on the ground, <em class='text-gold-700'>across regions</em>">
+        Our head office is in {site.contact.office.split(', ').slice(-2).join(', ')}. These are the countries and regions
+        where our companies are registered.
+      </SectionHeading>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+        {
+          companiesByCountry.map((place) => (
+            <li class="rounded-3xl border border-line bg-white p-6">
+              <div class="flex items-center gap-3">
+                <span class="grid size-10 place-items-center rounded-full bg-gold-100 text-gold-700">
+                  <Icon name="MapPin" class="size-5" />
+                </span>
+                <h3 class="display text-xl">{place.country}</h3>
+              </div>
+              <ul class="mt-5 space-y-2 text-[15px] text-ink-700">
+                {place.companies.map((company) => (
+                  <li class="flex gap-2">
+                    <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-gold-500" />
+                    {company.name}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Divisions -->
+  <section class="bg-white py-20 sm:py-24">
+    <div class="container-page">
+      <SectionHeading eyebrow="Our divisions" title="Ten sectors, <em class='text-gold-700'>one standard</em>">
+        From the mines of DR Congo to food on family tables, every division shares the same promise: quality
+        service at an honest cost.
+      </SectionHeading>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          divisions.map((division, index) => (
+            <DivisionTile division={division} index={index} featured={featured.has(division.slug)} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="relative overflow-hidden bg-ink-950 py-20 text-white sm:py-24">
+    <div class="pointer-events-none absolute -top-32 -left-32 size-[30rem] rounded-full bg-gold-500/10 blur-3xl"></div>
+    <div class="container-page relative grid gap-16 lg:grid-cols-[1.1fr_0.9fr]">
+      <figure data-reveal>
+        <Icon name="Quote" class="size-12 text-gold-500" />
+        <blockquote class="mt-8 text-2xl leading-snug font-semibold tracking-tight text-white sm:text-[2rem]">
+          Our goal of prioritizing the needs of customers and going beyond assistance has set GAMBA GROUP{' '}
+          <em class="text-gold-400">far apart</em> from the competition.
+        </blockquote>
+        <figcaption class="mt-10 flex items-center gap-4">
+          {
+            founder.photo && (
+              <Image
+                src={founder.photo}
+                alt={founder.name}
+                width={128}
+                class="size-16 rounded-full object-cover object-top ring-2 ring-gold-500"
+              />
+            )
+          }
+          <span>
+            <span class="block font-semibold text-white">{site.founder}</span>
+            <span class="block text-sm text-white/70">Group Founder, established {site.founded}</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div data-reveal style="--reveal-delay: 120ms">
+        <p class="eyebrow text-gold-400">Who we are</p>
+        <p class="mt-6 leading-relaxed text-white/70">
+          Our endeavours took flight through the confidence and vision of our prudent managers, who skillfully
+          achieved a rare balance between quality and optimal costs. Today, GAMBA GROUP has companies established in{' '}
+          {placesList}.
+        </p>
+        <ol class="mt-10 divide-y divide-white/10 border-y border-white/10">
+          {
+            values.map((value, index) => (
+              <li class="flex gap-6 py-6">
+                <span class="display text-2xl text-gold-400">0{index + 1}</span>
+                <div>
+                  <h3 class="font-semibold text-white">{value.title}</h3>
+                  <p class="mt-1 text-sm text-white/70">{value.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <a href={url('/about')} class="btn-ghost mt-10">Our story <Icon name="ArrowRight" class="size-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section class="py-20 sm:py-24">
+    <div class="container-page">
+      <SectionHeading eyebrow="Leadership" title="The people <em class='text-gold-700'>behind the group</em>">
+        Experienced management focused on quality service, accountability and long-term growth.
+      </SectionHeading>
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {leaders.map((member, index) => <TeamCard member={member} number={index + 1} />)}
+      </div>
+      <div class="mt-12 flex justify-center">
+        <a href={url('/team')} class="btn-ink">Meet the full team <Icon name="ArrowRight" class="size-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Giving back -->
+  <section class="bg-ink-950 py-20 text-white sm:py-24">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-2">
+      <div class="grid grid-cols-2 gap-3" data-reveal>
+        {
+          humanitarian.photos.slice(0, 3).map((photo, index) => (
+            <Image
+              src={photo.image}
+              alt={photo.caption}
+              width={640}
+              class:list={['w-full rounded-2xl object-cover', index === 0 ? 'col-span-2 aspect-[16/9]' : 'aspect-square']}
+            />
+          ))
+        }
+      </div>
+      <div data-reveal style="--reveal-delay: 120ms">
+        <p class="eyebrow text-gold-400">Giving back</p>
+        <h2 class="display mt-4 text-3xl leading-[1.1] text-white sm:text-[2.75rem]">
+          Growing <em class="text-gold-400">with our communities</em>
+        </h2>
+        <p class="mt-6 text-white/80">
+          Through {foundations.map((company) => company.name).join(' and ')}, GAMBA GROUP supports schools, children
+          and families in the communities where we work.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={url('/gallery/humanitarian')} class="btn-gold">
+            See our community work <Icon name="ArrowRight" class="size-4" />
+          </a>
+          <a href={url('/divisions/humanitarian')} class="btn-ghost">Humanitarian division</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="bg-white py-20 sm:py-24">
+    <div class="container-page">
+      <SectionHeading eyebrow="Gallery" title="On the ground, <em class='text-gold-700'>in the community</em>">
+        A look at our operations and the community work we support.
+      </SectionHeading>
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        {
+          visibleAlbums.map((album, index) => (
+            <a
+              href={albumPath(album)}
+              class="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-3xl bg-ink-900 p-6 text-white"
+              data-reveal
+              style={`--reveal-delay: ${index * 80}ms`}
+            >
+              <Image
+                src={album.cover ?? album.photos[0].image}
+                alt=""
+                width={600}
+                class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
+              <div class="relative">
+                <p class="text-sm font-semibold text-gold-400">
+                  {album.photos.length} {album.photos.some((photo) => photo.video) ? 'photos & videos' : 'photos'}
+                </p>
+                <h3 class="display mt-2 text-2xl text-white">{album.title}</h3>
+                <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white/80 group-hover:text-white">
+                  Open album <Icon name="ArrowRight" class="size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

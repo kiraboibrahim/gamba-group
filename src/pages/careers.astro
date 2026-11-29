@@ -1,0 +1,51 @@
+---
+import { url } from '../lib/url';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { divisions } from '../data/divisions';
+
+// No open positions are listed yet; applications go through the contact form or by email.
+const applySubject = encodeURIComponent('Job application');
+---
+
+<Layout title="Careers" description="Work with GAMBA GROUP of Companies.">
+  <PageHero
+    eyebrow="Careers"
+    title="Build your career <em class='text-gold-400'>with us</em>"
+    summary={`GAMBA GROUP works across ${divisions.length} divisions. We welcome people who share our standard: customer first, quality at an honest cost.`}
+  />
+
+  <section class="py-20 sm:py-24">
+    <div class="container-page grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+      <div class="rounded-[2rem] border border-line bg-white p-8 sm:p-12" data-reveal>
+        <h2 class="display text-2xl sm:text-3xl">Send an open application</h2>
+        <p class="mt-4 text-ink-700">
+          There are no positions listed online at the moment. Send us your CV and tell us which division interests
+          you. We will keep it on file and contact you when a suitable role opens.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={url('/contact?topic=careers')} class="btn-ink">Apply through the form <Icon name="ArrowRight" class="size-4" /></a>
+          <a href={`mailto:${site.contact.email}?subject=${applySubject}`} class="btn border border-line text-ink-950 hover:bg-ivory">
+            <Icon name="Mail" class="size-4" /> Email your CV
+          </a>
+        </div>
+      </div>
+
+      <aside class="rounded-[2rem] bg-gold-100 p-8 sm:p-10" data-reveal style="--reveal-delay: 120ms">
+        <span class="grid size-11 place-items-center rounded-full bg-white text-gold-700">
+          <Icon name="ShieldAlert" class="size-5" />
+        </span>
+        <h2 class="display mt-5 text-xl">Beware of recruitment scams</h2>
+        <p class="mt-3 text-[15px] text-ink-800">
+          GAMBA GROUP never asks for money to apply or to be hired. If someone asks you to pay for a job with us,
+          do not pay. Confirm with us at <a href={`mailto:${site.contact.email}`} class="font-semibold underline">{site.contact.email}</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

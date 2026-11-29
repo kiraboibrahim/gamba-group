@@ -1,0 +1,118 @@
+---
+import { url } from '../../lib/url';
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { divisions, type Division } from '../../data/divisions';
+import { visibleAlbums, albumPath } from '../../data/gallery';
+import { whatsappLink } from '../../data/site';
+
+export const getStaticPaths = (() =>
+  divisions.map((division) => ({ params: { slug: division.slug }, props: { division } }))) satisfies GetStaticPaths;
+
+const { division } = Astro.props as { division: Division };
+const index = divisions.indexOf(division);
+const album = visibleAlbums.find((item) => item.slug === division.album);
+const next = divisions[(index + 1) % divisions.length];
+const others = divisions.filter((item) => item !== division);
+---
+
+<Layout title={division.name} description={division.summary}>
+  <section class="relative overflow-hidden bg-ink-950 pt-20 pb-20 text-white sm:pt-28">
+    <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-gold-500/10 blur-3xl"></div>
+    <div class="container-page relative">
+      <a href={url('/divisions')} class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
+        <Icon name="ChevronLeft" class="size-4" /> All divisions
+      </a>
+      <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <span class="grid size-16 place-items-center rounded-2xl bg-gold-500 text-ink-950">
+            <Icon name={division.icon} class="size-7" />
+          </span>
+          <h1 class="display mt-8 text-4xl leading-tight text-white sm:text-6xl">{division.name}</h1>
+          <p class="mt-6 max-w-2xl text-lg text-white/75">{division.summary}</p>
+        </div>
+        <span class="display hidden text-8xl leading-none text-white/10 sm:block sm:text-[10rem]">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-28">
+    <div class="container-page grid gap-10 lg:grid-cols-[1fr_380px]">
+      <div data-reveal>
+        {
+          division.logo && (
+            <div class="mb-10 inline-block rounded-3xl border border-line bg-white p-6">
+              <Image src={division.logo} alt={`${division.name} logo`} class="h-32 w-auto" width={320} />
+            </div>
+          )
+        }
+        <p class="display text-2xl leading-snug text-ink-950 sm:text-3xl">
+          Talk to us about <em class="text-gold-700">{division.name.toLowerCase()}</em> services and partnerships.
+        </p>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700">
+          Our {division.name.toLowerCase()} team works to the same standard as every GAMBA GROUP company: put the
+          customer first and deliver quality at an optimal cost. Tell us what you need and we will reply with clear
+          next steps.
+        </p>
+        {
+          album && (
+            <a href={albumPath(album)} class="btn-ink mt-10">
+              <Icon name="Images" class="size-4" /> See the {album.title} album
+            </a>
+          )
+        }
+      </div>
+
+      <aside class="h-fit rounded-[2rem] bg-white p-8 ring-1 ring-line lg:sticky lg:top-36" data-reveal style="--reveal-delay: 120ms">
+        <p class="eyebrow">Enquire</p>
+        <h2 class="display mt-4 text-2xl">Speak to our {division.name} team</h2>
+        <div class="mt-8 flex flex-col gap-3">
+          <a
+            href={whatsappLink(`Hello GAMBA GROUP, I would like to enquire about ${division.name}.`)}
+            target="_blank"
+            rel="noopener"
+            class="btn-whatsapp"
+          >
+            <Icon name="MessageCircle" class="size-4" /> WhatsApp us
+          </a>
+          <a href={url(`/contact?division=${division.slug}`)} class="btn border border-line text-ink-950 hover:bg-ivory">Send a message</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-white py-16">
+    <div class="container-page">
+      <a href={url(`/divisions/${next.slug}`)} class="group flex items-center justify-between gap-6">
+        <span>
+          <span class="text-sm font-semibold text-ink-700">Next division</span>
+          <span class="display mt-2 block text-3xl text-ink-950 group-hover:text-gold-700 sm:text-5xl">{next.name}</span>
+        </span>
+        <span class="grid size-16 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:border-gold-500 group-hover:bg-gold-500">
+          <Icon name="ArrowRight" class="size-6" />
+        </span>
+      </a>
+      <ul class="mt-12 flex flex-wrap gap-2">
+        {
+          others.map((item) => (
+            <li>
+              <a
+                href={url(`/divisions/${item.slug}`)}
+                class="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink-800 hover:border-gold-500"
+              >
+                <Icon name={item.icon} class="size-4 text-gold-700" /> {item.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

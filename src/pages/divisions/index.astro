@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import DivisionTile from '../../components/DivisionTile.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { divisions } from '../../data/divisions';
+
+const featured = new Set(['mining', 'humanitarian']);
+---
+
+<Layout title="Divisions" description="The business divisions of GAMBA GROUP of Companies.">
+  <PageHero
+    eyebrow="Our divisions"
+    title="Ten sectors, <em class='text-gold-400'>one standard</em>"
+    summary="GAMBA GROUP works across many sectors. Each division is run by its own team and held to the same promise: quality service at an honest cost."
+  />
+
+  <section class="py-20 sm:py-28">
+    <div class="container-page grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        divisions.map((division, index) => (
+          <DivisionTile division={division} index={index} featured={featured.has(division.slug)} />
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

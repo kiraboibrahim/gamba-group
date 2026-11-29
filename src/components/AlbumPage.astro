@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from './PageHero.astro';
+import AlbumTabs from './AlbumTabs.astro';
+import PhotoGrid from './PhotoGrid.astro';
+import type { Album } from '../data/gallery';
+
+interface Props {
+  album: Album;
+}
+
+const { album } = Astro.props;
+---
+
+<Layout title={`${album.title} | Gallery`} description={album.summary}>
+  <PageHero eyebrow="Gallery" title={album.title} summary={album.summary}>
+    <AlbumTabs current={album.slug} />
+  </PageHero>
+
+  <section class="py-16 sm:py-20">
+    <div class="container-page">
+      <PhotoGrid photos={album.photos} />
+    </div>
+  </section>
+</Layout>

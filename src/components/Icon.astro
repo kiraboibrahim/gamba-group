@@ -1,0 +1,23 @@
+---
+import * as icons from 'lucide-static';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = 'size-5' } = Astro.props;
+// Lucide's <svg> tag carries a fixed size and class; replace them so the class sets the size.
+// Only the opening tag is touched: shapes inside also have width and height.
+const svg = (icons[name] as string).replace(
+  /<svg[^>]*>/,
+  (tag) =>
+    tag
+      .replace(/\s(width|height|class)="[^"]*"/g, '')
+      .replace(/stroke-width="2"/, 'stroke-width="1.5"')
+      .replace('<svg', `<svg class="${className}" aria-hidden="true"`),
+);
+---
+
+<Fragment set:html={svg} />

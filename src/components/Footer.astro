@@ -1,0 +1,69 @@
+---
+import { url } from '../lib/url';
+import Logo from './Logo.astro';
+import { nav, site, telLink, whatsappLink } from '../data/site';
+import { divisions } from '../data/divisions';
+import { placesList } from '../data/companies';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink-950 text-white/75">
+  <div class="container-page border-b border-white/10 py-16">
+    <p class="display max-w-3xl text-2xl leading-snug text-white sm:text-4xl">
+      {site.tagline}, across <em class="text-gold-400">{site.regions.slice(0, -1).join(', ')}</em> and{' '}
+      <em class="text-gold-400">{site.regions.at(-1)}</em>.
+    </p>
+  </div>
+
+  <div class="container-page grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.4fr_1.3fr]">
+    <div>
+      <Logo />
+      <p class="mt-6 max-w-xs text-sm leading-relaxed">
+        Established in {site.founded} by {site.founder}. Companies in {placesList}.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold text-white">Explore</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        {nav.map((item) => <li><a href={url(item.href)} class="hover:text-gold-400">{item.label}</a></li>)}
+        <li><a href={url('/careers')} class="hover:text-gold-400">Careers</a></li>
+        <li><a href={url('/contact')} class="hover:text-gold-400">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold text-white">Divisions</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+        {
+          divisions.map((division) => (
+            <li><a href={url(`/divisions/${division.slug}`)} class="hover:text-gold-400">{division.name}</a></li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold text-white">Head office</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li>{site.contact.office}</li>
+        <li>{site.contact.poBox}</li>
+        <li><a href={telLink(site.contact.phone)} class="hover:text-gold-400">{site.contact.phone}</a></li>
+        <li>
+          <a href={whatsappLink()} target="_blank" rel="noopener" class="hover:text-gold-400">
+            WhatsApp {site.contact.whatsapp}
+          </a>
+        </li>
+        <li><a href={`mailto:${site.contact.email}`} class="hover:text-gold-400"><Fragment set:html={site.contact.email.replace('@', '<wbr>@')} /></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col justify-between gap-2 py-6 text-sm text-white/70 sm:flex-row">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p>{site.regions.join(' · ')}</p>
+    </div>
+  </div>
+</footer>

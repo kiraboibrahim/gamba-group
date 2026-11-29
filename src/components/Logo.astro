@@ -1,0 +1,21 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import mark from '../assets/logos/gamba-group.png';
+
+interface Props {
+  tone?: 'light' | 'dark';
+}
+
+const { tone = 'light' } = Astro.props;
+---
+
+<a href={url('/')} class="group flex items-center gap-3" aria-label="GAMBA GROUP home">
+  <span class="grid size-11 place-items-center rounded-full bg-white p-1.5 ring-1 ring-gold-500/60">
+    <Image src={mark} alt="" width={88} class="h-auto w-full" loading="eager" />
+  </span>
+  <span class:list={['leading-none', tone === 'light' ? 'text-white' : 'text-ink-950']}>
+    <span class="block text-[15px] font-bold tracking-[0.16em]">GAMBA GROUP</span>
+    <span class="mt-1.5 block text-[11px] font-semibold tracking-[0.24em] text-gold-400 uppercase">of Companies</span>
+  </span>
+</a>

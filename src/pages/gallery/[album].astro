@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import AlbumPage from '../../components/AlbumPage.astro';
+import { groupAlbum, visibleAlbums, type Album } from '../../data/gallery';
+
+// The Group Album is served at /gallery (see gallery/index.astro).
+export const getStaticPaths = (() =>
+  visibleAlbums
+    .filter((album) => album !== groupAlbum)
+    .map((album) => ({ params: { album: album.slug }, props: { album } }))) satisfies GetStaticPaths;
+
+const { album } = Astro.props as { album: Album };
+---
+
+<AlbumPage album={album} />

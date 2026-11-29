@@ -1,0 +1,139 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+import { site, telLink, whatsappLink } from '../data/site';
+import { divisions } from '../data/divisions';
+
+// Set PUBLIC_FORM_ENDPOINT (e.g. a Web3Forms or Formspree URL) once hosting is decided.
+// Without it, the form opens the visitor's email app with the message filled in.
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+
+const channels: { icon: IconName; label: string; value: string; href?: string; external?: boolean }[] = [
+  { icon: 'MessageCircle', label: 'WhatsApp', value: site.contact.whatsapp, href: whatsappLink(), external: true },
+  { icon: 'Phone', label: 'Phone', value: site.contact.phone, href: telLink(site.contact.phone) },
+  { icon: 'Mail', label: 'Email', value: site.contact.email, href: `mailto:${site.contact.email}` },
+  { icon: 'MapPin', label: 'Head office', value: `${site.contact.office}. ${site.contact.poBox}` },
+];
+
+// Sent with the message so it reaches the right team. Links can preselect them with
+// ?topic=<value> and ?division=<slug>.
+const topics = [
+  { value: 'general', label: 'General enquiry' },
+  { value: 'partnership', label: 'Partnership or supply' },
+  { value: 'media', label: 'Media' },
+  { value: 'careers', label: 'Careers' },
+];
+
+const field =
+  'mt-2 w-full rounded-xl border border-line bg-ivory px-4 py-3 text-ink-950 transition-colors outline-none placeholder:text-ink-700/75 focus:border-gold-500 focus:bg-white';
+---
+
+<section class="py-24">
+  <div class="container-page grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+    <div class="relative overflow-hidden rounded-[2rem] bg-ink-950 p-8 text-white sm:p-12" data-reveal>
+      <div class="pointer-events-none absolute -right-24 -bottom-24 size-80 rounded-full bg-gold-500/15 blur-3xl"></div>
+      <p class="eyebrow text-gold-400">Get in touch</p>
+      <h2 class="display mt-4 text-3xl leading-tight text-white sm:text-4xl">
+        Talk to <em class="text-gold-400">our team</em>
+      </h2>
+      <p class="mt-4 max-w-sm text-white/75">The quickest way to reach us is WhatsApp. We reply with clear next steps.</p>
+
+      <ul class="relative mt-10 space-y-6">
+        {
+          channels.map((channel) => (
+            <li class="flex gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 text-gold-400">
+                <Icon name={channel.icon} class="size-5" />
+              </span>
+              <div>
+                <p class="text-sm font-medium text-white/70">{channel.label}</p>
+                {channel.href ? (
+                  <a
+                    href={channel.href}
+                    class="mt-1 block text-white hover:text-gold-400"
+                    target={channel.external ? '_blank' : undefined}
+                    rel={channel.external ? 'noopener' : undefined}
+                  >
+                    <Fragment set:html={channel.value.replace('@', '<wbr>@')} />
+                  </a>
+                ) : (
+                  <p class="mt-1 text-white">{channel.value}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <form
+      class="rounded-[2rem] border border-line bg-white p-8 sm:p-12"
+      method="POST"
+      action={formEndpoint}
+      data-contact-form
+      data-email={site.contact.email}
+      data-reveal
+      style="--reveal-delay: 120ms"
+    >
+      <h3 class="display text-3xl">Send us a message</h3>
+      <p class="mt-2 text-sm text-ink-700">Tell us what you need and how to reach you.</p>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        <label class="block text-sm font-medium text-ink-800">
+          Full name
+          <input name="name" required autocomplete="name" class={field} />
+        </label>
+        <label class="block text-sm font-medium text-ink-800">
+          Phone
+          <input name="phone" type="tel" autocomplete="tel" class={field} />
+        </label>
+        <label class="block text-sm font-medium text-ink-800 sm:col-span-2">
+          Email
+          <input name="email" type="email" required autocomplete="email" class={field} />
+        </label>
+        <label class="block text-sm font-medium text-ink-800">
+          Enquiry about
+          <select name="topic" class={field} data-preselect="topic">
+            {topics.map((topic) => <option value={topic.value}>{topic.label}</option>)}
+          </select>
+        </label>
+        <label class="block text-sm font-medium text-ink-800">
+          Division
+          <select name="division" class={field} data-preselect="division">
+            <option value="">Not sure / any</option>
+            {divisions.map((division) => <option value={division.slug}>{division.name}</option>)}
+          </select>
+        </label>
+        <label class="block text-sm font-medium text-ink-800 sm:col-span-2">
+          Message
+          <textarea name="message" rows="5" required class={field}></textarea>
+        </label>
+      </div>
+      <button type="submit" class="btn-ink mt-8 w-full sm:w-auto">
+        Send message <Icon name="ArrowRight" class="size-4" />
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const params = new URLSearchParams(window.location.search);
+
+  form?.querySelectorAll<HTMLSelectElement>('[data-preselect]').forEach((select) => {
+    const wanted = params.get(select.dataset.preselect ?? '');
+    if (wanted && [...select.options].some((option) => option.value === wanted)) select.value = wanted;
+  });
+
+  if (form && !form.getAttribute('action')) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const label = (name: string) =>
+        form.querySelector<HTMLSelectElement>(`[name=${name}]`)?.selectedOptions[0]?.text ?? '';
+      const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('phone') ?? ''}\n${data.get('email')}\nDivision: ${label('division')}`;
+      const subject = `${label('topic')} from ${data.get('name')}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>

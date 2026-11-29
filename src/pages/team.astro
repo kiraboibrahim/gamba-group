@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TeamCard from '../components/TeamCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { team } from '../data/team';
+
+// Members without an organization lead the whole group; the rest are grouped by company.
+const groupLeaders = team.filter((member) => !member.organization);
+const companies = [...new Set(team.flatMap((member) => member.organization ?? []))].map((name) => ({
+  name,
+  members: team.filter((member) => member.organization === name),
+}));
+const numberOf = (member: (typeof team)[number]) => team.indexOf(member) + 1;
+---
+
+<Layout title="Our Team" description="The leadership of GAMBA GROUP of Companies.">
+  <PageHero
+    eyebrow="Leadership"
+    title="The people <em class='text-gold-400'>behind the group</em>"
+    summary="GAMBA GROUP is guided by experienced management focused on quality service, accountability and long-term growth."
+  />
+
+  <section class="py-24 sm:py-28">
+    <div class="container-page">
+      <SectionHeading eyebrow="Group leadership" title="Leading <em class='text-gold-700'>GAMBA GROUP</em>" />
+      <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {groupLeaders.map((member) => <TeamCard member={member} number={numberOf(member)} size="large" />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    companies.map((company) => (
+      <section class="border-t border-line bg-white py-24 sm:py-28">
+        <div class="container-page">
+          <SectionHeading eyebrow="Company leadership" title={company.name} />
+          <div class="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {company.members.map((member) => (
+              <TeamCard member={{ ...member, organization: undefined }} number={numberOf(member)} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand />
+</Layout>

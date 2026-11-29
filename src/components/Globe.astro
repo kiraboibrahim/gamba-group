@@ -1,0 +1,69 @@
+---
+// Decorative wireframe globe with two orbits; points travel along the orbits.
+const size = 520;
+const centre = size / 2;
+const radius = 200;
+const parallels = [-0.7, -0.4, 0, 0.4, 0.7];
+// Meridians spaced over half a turn; animating each one's width makes the globe appear to spin.
+const steps = 24;
+const meridians = Array.from({ length: 6 }, (_, i) => {
+  const start = (i * Math.PI) / 6;
+  return Array.from({ length: steps + 1 }, (_, k) =>
+    (radius * Math.abs(Math.sin(start + (k * Math.PI) / steps))).toFixed(1),
+  ).join(';');
+});
+---
+
+<svg viewBox={`0 0 ${size} ${size}`} class="h-auto w-full" aria-hidden="true">
+  <defs>
+    <radialGradient id="globe-glow" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#c39a3c" stop-opacity="0.28"></stop>
+      <stop offset="60%" stop-color="#15213d" stop-opacity="0.15"></stop>
+      <stop offset="100%" stop-color="#070d1c" stop-opacity="0"></stop>
+    </radialGradient>
+    <path id="orbit-a" d={`M ${centre - 250} ${centre} a 250 90 0 1 0 500 0 a 250 90 0 1 0 -500 0`}></path>
+    <path id="orbit-b" d={`M ${centre - 235} ${centre} a 235 120 0 1 0 470 0 a 235 120 0 1 0 -470 0`}></path>
+  </defs>
+
+  <circle cx={centre} cy={centre} r={radius + 40} fill="url(#globe-glow)"></circle>
+
+  <g>
+    <circle cx={centre} cy={centre} r={radius} fill="none" stroke="#d9b665" stroke-opacity="0.45"></circle>
+    {
+      meridians.map((widths) => (
+        <ellipse cx={centre} cy={centre} rx={widths.split(';')[0]} ry={radius} fill="none" stroke="#d9b665" stroke-opacity="0.2">
+          <animate attributeName="rx" values={widths} dur="30s" repeatCount="indefinite" />
+        </ellipse>
+      ))
+    }
+    {
+      parallels.map((y) => {
+        const half = radius * Math.sqrt(1 - y * y);
+        return (
+          <ellipse
+            cx={centre}
+            cy={centre + radius * y}
+            rx={half}
+            ry={half * 0.12}
+            fill="none"
+            stroke="#d9b665"
+            stroke-opacity="0.18"
+          />
+        );
+      })
+    }
+  </g>
+
+  <g transform={`rotate(-18 ${centre} ${centre})`}>
+    <use href="#orbit-a" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-dasharray="2 6"></use>
+    <circle r="5" fill="#d9b665">
+      <animateMotion dur="18s" repeatCount="indefinite"><mpath href="#orbit-a"></mpath></animateMotion>
+    </circle>
+  </g>
+  <g transform={`rotate(32 ${centre} ${centre})`}>
+    <use href="#orbit-b" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-dasharray="2 6"></use>
+    <circle r="4" fill="#ffffff">
+      <animateMotion dur="26s" begin="-9s" repeatCount="indefinite"><mpath href="#orbit-b"></mpath></animateMotion>
+    </circle>
+  </g>
+</svg>

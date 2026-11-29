@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  summary?: string;
+}
+
+const { eyebrow, title, summary } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-ink-950 pt-16 pb-16 text-white sm:pt-24 sm:pb-20">
+  <div
+    class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-gold-500/10 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="container-page relative">
+    <p class="eyebrow text-gold-400">{eyebrow}</p>
+    <h1 class="display mt-5 max-w-4xl text-4xl leading-[1.08] text-white sm:text-6xl" set:html={title} />
+    {summary && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{summary}</p>}
+    <slot />
+  </div>
+</section>

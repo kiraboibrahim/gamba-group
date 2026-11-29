@@ -1,0 +1,26 @@
+---
+// Stands in for a logo or photo that hasn't been added yet.
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const initials = name
+  .replace(/^(Mr|Mrs|Ms|Dr)\s+/i, '')
+  .split(/\s+/)
+  .filter((word) => /^[A-Za-zÀ-ÿ]/.test(word))
+  .slice(0, 2)
+  .map((word) => word[0].toUpperCase())
+  .join('');
+---
+
+<span
+  class:list={[
+    'display grid place-items-center bg-ivory-dark text-ink-700/70',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  {initials}
+</span>

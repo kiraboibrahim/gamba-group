@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #070d1c;
+  --color-ink-900: #0c1529;
+  --color-ink-800: #15213d;
+  --color-ink-700: #2a3a60;
+  /* gold-700 is for text on light backgrounds; the lighter golds only pass contrast on dark ones. */
+  --color-gold-700: #7f5c12;
+  --color-gold-500: #c39a3c;
+  --color-gold-400: #d9b665;
+  --color-gold-100: #f4ead3;
+  --color-ivory: #f7f4ee;
+  --color-ivory-dark: #ece5d6;
+  --color-line: #e3dccd;
+  /* WhatsApp green dark enough for white text. */
+  --color-whatsapp: #11793f;
+  --color-whatsapp-dark: #0c6533;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 9rem;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-[17px] leading-relaxed text-ink-800 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink-950;
+    text-wrap: balance;
+  }
+
+  /* Accent words in headings are marked with <em> and coloured, not slanted. */
+  :where(h1, h2, h3, blockquote, .display) em {
+    font-style: normal;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-gold-500;
+  }
+
+  ::selection {
+    @apply bg-gold-400 text-ink-950;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility display {
+  @apply font-display font-bold tracking-[-0.025em];
+}
+
+@utility eyebrow {
+  @apply flex items-center gap-3 text-[13px] font-bold tracking-[0.14em] text-gold-700 uppercase;
+
+  &::before {
+    content: "";
+    @apply h-0.5 w-6 rounded-full bg-current;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-all duration-200;
+}
+
+@utility btn-gold {
+  @apply btn bg-gold-500 text-ink-950 hover:bg-gold-400;
+}
+
+@utility btn-ghost {
+  @apply btn border border-white/30 text-white hover:border-white/70 hover:bg-white/5;
+}
+
+@utility btn-ink {
+  @apply btn bg-ink-950 text-white hover:bg-ink-800;
+}
+
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-white hover:bg-whatsapp-dark;
+}
+
+/* Elements marked data-reveal fade up when they scroll into view (see Layout). */
+@layer components {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

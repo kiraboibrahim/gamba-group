@@ -1,0 +1,42 @@
+---
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+import { whatsappLink } from '../data/site';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'Let’s build something <em class="text-gold-400">lasting</em> together.' } = Astro.props;
+---
+
+<section class="px-4 py-20 sm:px-6 lg:px-8">
+  <div
+    class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-ink-950 px-6 py-16 text-center sm:px-12 sm:py-20"
+    data-reveal
+  >
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 size-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-500/15"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/2 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-500/20"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative">
+      <p class="eyebrow justify-center text-gold-400 before:hidden">Work with GAMBA GROUP</p>
+      <h2 class="display mx-auto mt-5 max-w-3xl text-3xl leading-[1.1] text-white sm:text-5xl" set:html={title} />
+      <p class="mx-auto mt-5 max-w-xl text-white/80">
+        Partnerships, supply, investment or a simple question: our team replies quickly with clear next steps.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-whatsapp">
+          <Icon name="MessageCircle" class="size-4" /> Chat on WhatsApp
+        </a>
+        <a href={url('/contact')} class="btn-ghost">Send a message <Icon name="ArrowRight" class="size-4" /></a>
+      </div>
+    </div>
+  </div>
+</section>
