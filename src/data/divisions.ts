@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { IconName } from '../lib/icons';
+import miningSite from '../assets/gallery/mining/photo-09.jpg';
 
 export interface Division {
   slug: string;
@@ -10,16 +11,56 @@ export interface Division {
   logo?: ImageMetadata;
   /** Gallery album to link from the division page, if it has one. */
   album?: string;
+  /** Page heading when it differs from the name. */
+  title?: string;
+  /** Picture under the page heading. */
+  image?: ImageMetadata;
+  /** Opening line of the page; a general enquiry line when unset. */
+  headline?: string;
+  /** Paragraphs under the headline; a general paragraph when unset. */
+  body?: string[];
+  sections?: { title: string; body: string[] }[];
+  /** Closing paragraphs after the sections. */
+  notes?: string[];
 }
 
-// Summaries are drafts for the client to approve.
+// Mining, Transport and Healthcare text is the client's (1 and 3 Dec 2026); the other summaries are drafts.
 export const divisions: Division[] = [
   {
     slug: 'mining',
     name: 'Mining',
     icon: 'Pickaxe',
-    summary: 'Exploration, extraction and site operations in DR Congo and Tanzania.',
+    summary: 'Mineral exploration, mining, processing and mineral trading.',
     album: 'mining',
+    title: 'Mining and Mineral Resources',
+    image: miningSite,
+    headline: "Unlocking the potential of Africa's mineral resources.",
+    body: [
+      'Gamba Group Mining Division is a diversified mining enterprise engaged in mineral exploration, mining, processing, and mineral trading.',
+      'We are CEEC, ICGLR, ITSCI, and OCC conformity certified.',
+    ],
+    sections: [
+      {
+        title: 'Coltan',
+        body: [
+          'Coltan is an important mineral resource in the global supply chain for tantalum, a metal valued for its specialised applications across electronics, industrial technology, aerospace, and other advanced industries.',
+          'We obtain coltan from our mines in Kalemie, Tanganyika province, DRC, where we hold mining concessions from the government of DRC.',
+          'We have a monthly production capacity of 20 tons with a future projection of 60 tons per month.',
+        ],
+      },
+      {
+        title: 'Gold',
+        body: [
+          "Gold remains one of the world's most recognised precious metals, serving investment, industrial, jewellery, and financial markets.",
+          'Our gold is sourced from our mines, over which we hold mining concessions from the government of DRC. Our mines are located in Kalemie, Tanganyika province, DRC.',
+          'We aim to establish professional commercial relationships through transparent engagement, verifiable product information, appropriate documentation, and responsible mining practices.',
+        ],
+      },
+    ],
+    notes: [
+      'Product form, purity specifications, assay documentation, availability, and commercial terms are provided for qualified commercial enquiries, subject to availability and applicable requirements.',
+      'For supply enquiries and business discussions, please contact our commercial team.',
+    ],
   },
   {
     slug: 'petroleum',
@@ -50,13 +91,26 @@ export const divisions: Division[] = [
     slug: 'transport',
     name: 'Transport',
     icon: 'Truck',
-    summary: 'Logistics, haulage and cross-border transport of goods.',
+    summary: 'Transportation solutions for industries, business, and regional markets.',
+    headline: 'Moving business, connecting markets.',
+    body: [
+      'Gamba Group Transportation and Logistics Division was established to provide transportation solutions for industrial, agricultural, construction, and commercial markets.',
+      'Operating its own fleet, the division focuses on the transportation of minerals, mining equipment, agricultural produce, food products, and general commercial cargo.',
+      "Our operations are designed to support the group's diversified business interests while serving the transportation requirements of external customers across East Africa and expanding regional markets.",
+    ],
   },
   {
     slug: 'healthcare',
     name: 'Healthcare',
     icon: 'HeartPulse',
-    summary: 'Health services and medical supplies for communities we serve.',
+    summary:
+      'Delivering health care services focused on quality, professionalism, accessibility and improved health outcomes.',
+    title: 'Health Care',
+    body: [
+      'Our health care service is committed to supporting the delivery of professional medical services and contributing to improved health care access.',
+      'We seek to provide services that respond to the needs of individuals, families, businesses, and communities.',
+      'Our approach is guided by professionalism, patient-centred care, responsible health care practices, and a commitment to improving health outcomes.',
+    ],
   },
   {
     slug: 'finance',

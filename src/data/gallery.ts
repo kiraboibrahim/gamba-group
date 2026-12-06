@@ -1,11 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import { url } from '../lib/url';
-import locating1 from '../assets/gallery/mining/locating-1.jpg';
-import locating2 from '../assets/gallery/mining/locating-2.jpg';
-import locating3 from '../assets/gallery/mining/locating-3.jpg';
-import locating4 from '../assets/gallery/mining/locating-4.jpg';
-import tools1 from '../assets/gallery/mining/tools-1.jpg';
-import tools2 from '../assets/gallery/mining/tools-2.jpg';
 
 export interface Photo {
   image: ImageMetadata;
@@ -23,54 +17,47 @@ export interface Album {
   cover?: ImageMetadata;
 }
 
-/** Images matched by an import.meta.glob, sorted by file name. */
-const folder = (files: Record<string, { default: ImageMetadata }>, caption: string): Photo[] =>
-  Object.entries(files)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, file]) => ({ image: file.default, caption }));
+// Every album's files live in src/assets/gallery/<slug>/: photo-NN.jpg for photos and
+// video-NN-poster.jpg for each video in public/videos/<slug>/video-NN.mp4. Name order is display order.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*/*.jpg', { eager: true });
 
-/** Videos in public/videos, each with a still named <video>-poster.jpg next to the album's photos. */
-const videos = (stills: Record<string, { default: ImageMetadata }>, caption: string): Photo[] =>
-  Object.entries(stills)
-    .sort(([a], [b]) => a.localeCompare(b))
+const media = (slug: string, caption: string): Photo[] => {
+  const inFolder = Object.entries(files)
+    .filter(([path]) => path.split('/').at(-2) === slug)
+    .sort(([a], [b]) => a.localeCompare(b));
+  const photos = inFolder
+    .filter(([path]) => !path.endsWith('-poster.jpg'))
+    .map(([, file]) => ({ image: file.default, caption }));
+  const videos = inFolder
+    .filter(([path]) => path.endsWith('-poster.jpg'))
     .map(([path, file]) => ({
       image: file.default,
       caption,
-      video: url(`/videos/${path.split('/').pop()!.replace('-poster.jpg', '.mp4')}`),
+      video: url(`/videos/${slug}/${path.split('/').at(-1)!.replace('-poster.jpg', '.mp4')}`),
     }));
+  return [...photos, ...videos];
+};
 
-const humanitarianCaption = 'Community and humanitarian work supported by GAMBA GROUP';
-
-// Mining and humanitarian pictures come from the client's previous site.
-// Food photos are still to come from the client; an album without photos is hidden.
+// Pictures and videos the client sent on 30 Nov and 1 Dec 2026 (originals in gamba-group-client-files).
+// An album without anything in it is hidden.
 export const albums: Album[] = [
   {
     slug: 'mining',
-    title: 'Mining',
-    summary: 'Our teams in the field, locating deposits and testing on site.',
-    photos: [
-      { image: locating1, caption: 'Locating mineral deposits in the field' },
-      { image: locating2, caption: 'Survey team recording field readings' },
-      { image: locating3, caption: 'Geologists at work on a prospect' },
-      { image: locating4, caption: 'Field survey on site' },
-      { image: tools2, caption: 'Testing equipment in use on site' },
-      { image: tools1, caption: 'Field testing kit' },
-    ],
+    title: 'Mining Activities',
+    summary: 'Our mining sites, field teams and operations in DR Congo.',
+    photos: media('mining', 'GAMBA GROUP mining activities'),
   },
   {
     slug: 'food',
-    title: 'Food',
-    summary: 'Our food and household products.',
-    photos: [],
+    title: 'Food Commodities Activities',
+    summary: 'Our food processing, products, people and partners.',
+    photos: media('food', 'GAMBA GROUP food commodities activities'),
   },
   {
     slug: 'humanitarian',
     title: 'Humanitarian Activities',
-    summary: 'Schools, water and community support through our foundations.',
-    photos: [
-      ...folder(import.meta.glob('../assets/gallery/humanitarian/photo-*.jpg', { eager: true }), humanitarianCaption),
-      ...videos(import.meta.glob('../assets/gallery/humanitarian/*-poster.jpg', { eager: true }), humanitarianCaption),
-    ],
+    summary: 'Schools and community support through our foundation.',
+    photos: media('humanitarian', 'Community and humanitarian work supported by GAMBA GROUP'),
   },
 ];
 
@@ -79,8 +66,8 @@ export const groupAlbum: Album = {
   title: 'Group Album',
   summary: 'Every picture from across GAMBA GROUP.',
   photos: albums.flatMap((album) => album.photos),
-  // Its first photo is also the Mining cover, so show a different one.
-  cover: albums.find((album) => album.slug === 'humanitarian')?.photos[1]?.image,
+  // Its first photo is also the Mining cover; the group's signboard (food/photo-25) stands for the whole group.
+  cover: albums.find((album) => album.slug === 'food')?.photos[24]?.image,
 };
 
 export const allAlbums = [groupAlbum, ...albums];

@@ -1,9 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import chiefAccountant from '../assets/team/ca-mukulu.jpg';
 import ceo from '../assets/team/ceo-florentine.jpg';
-import cfo from '../assets/team/cfo-gaspard.jpg';
-import administrativeDirector from '../assets/team/da-muthiani.jpg';
-import procurementDirector from '../assets/team/dal-chantal.jpg';
 import securityDirector from '../assets/team/dos-samson.jpg';
 import humanResources from '../assets/team/hr-tombola.jpg';
 import logistics from '../assets/team/lg-solange.jpg';
@@ -25,16 +22,14 @@ export interface Member {
 const mining = 'GAMBA BUSINESS GROUP Mining Congo S.A';
 
 // Order is the order shown on the Team page; cards are numbered from it.
+// Gaspard Twagirimana, Chantal Nabintu and Brian M Muthiani left the group (client, 1 Dec 2026).
 export const team: Member[] = [
   { name: 'Mr Alexandre KIGAMBINEZA', role: 'Group Founder & Owner, President Managing Director', photo: founder },
   { name: 'Florentine MUSABYIMANA', role: 'Chief Executive Officer', photo: ceo },
-  { name: 'Gaspard TWAGIRIMANA', role: 'Chief Financial Officer', photo: cfo },
   { name: 'Aron IMANI Mulumeoderhwa', role: 'Managing Director', organization: mining, photo: managingDirector },
   { name: 'Martine UWANGARAMBE', role: 'Co-Partner & Sales Director', organization: mining, photo: salesDirector },
-  { name: 'Chantal NABINTU', role: 'Director of Local Procurement', organization: mining, photo: procurementDirector },
   { name: 'Samson NYEMBO Kamulete', role: 'Director of Security', organization: mining, photo: securityDirector },
   { name: 'Hassan TOMBOLA Mouve', role: 'Head of Human Resources', organization: mining, photo: humanResources },
-  { name: 'Brian M MUTHIANI', role: 'Administrative Director', organization: mining, photo: administrativeDirector },
   { name: 'Solange MBONIMPA', role: 'Head of Logistics', organization: mining, photo: logistics },
   { name: 'Déogratias RUGINA', role: 'Chief Technical Officer', organization: mining, photo: technicalOfficer },
   { name: 'Serge MUKULU CHIMANUKA', role: 'Chief Accountant', organization: mining, photo: chiefAccountant },

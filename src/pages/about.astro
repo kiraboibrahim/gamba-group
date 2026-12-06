@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site } from '../data/site';
-import { companies, companiesByCountry, placesList } from '../data/companies';
+import { regionsSentence, site } from '../data/site';
+import { companies, companiesByCountry } from '../data/companies';
 import { divisions } from '../data/divisions';
 
 const values = [
@@ -26,7 +26,7 @@ const facts = [
   <PageHero
     eyebrow="About us"
     title="A group built on <em class='text-gold-400'>trust</em>"
-    summary={`Established in ${site.founded}, GAMBA GROUP has grown into a family of companies across ${placesList}.`}
+    summary={`Established in ${site.founded}, GAMBA GROUP has grown into a family of companies across ${regionsSentence}.`}
   />
 
   <section class="py-20 sm:py-24">
@@ -50,7 +50,7 @@ const facts = [
           At GAMBA GROUP, we believe in building a community of the best consumers and customers, so we can grow
           together. GAMBA GROUP is a perfect place for different businesses that prioritize quality services.
         </p>
-        <p>Today, GAMBA GROUP has companies established in {placesList}.</p>
+        <p>Today, GAMBA GROUP has companies established in {regionsSentence}.</p>
       </div>
     </div>
 

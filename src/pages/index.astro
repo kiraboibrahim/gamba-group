@@ -9,8 +9,8 @@ import CompanyCard from '../components/CompanyCard.astro';
 import DivisionTile from '../components/DivisionTile.astro';
 import TeamCard from '../components/TeamCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, whatsappLink } from '../data/site';
-import { companies, companiesByCountry, placesList } from '../data/companies';
+import { regionsSentence, site, whatsappLink } from '../data/site';
+import { companies, companiesByCountry } from '../data/companies';
 import { divisions } from '../data/divisions';
 import { team } from '../data/team';
 import { albums, visibleAlbums, albumPath } from '../data/gallery';
@@ -26,6 +26,11 @@ const facts = [
 const featured = new Set(['mining', 'humanitarian']);
 const [founder] = team;
 const leaders = team.slice(0, 3);
+// The partner tile fills whatever is left of the last row of companies (two columns on phones, four on wide screens).
+const partnerSpan = {
+  narrow: ['col-span-2', 'col-span-1'][companies.length % 2],
+  wide: ['lg:col-span-4', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-1'][companies.length % 4],
+};
 const humanitarian = albums.find((album) => album.slug === 'humanitarian')!;
 const foundations = companies.filter((company) => company.division === 'humanitarian');
 const values = [
@@ -55,7 +60,7 @@ const values = [
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80" data-reveal style="--reveal-delay: 160ms">
           A family of companies in mining, petroleum, food, real estate, construction, transport, healthcare,
-          finance, tourism and humanitarian work, across {placesList}.
+          finance, tourism and humanitarian work, across {regionsSentence}.
         </p>
         <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--reveal-delay: 240ms">
           <a href={url('/contact')} class="btn-gold">Work with us <Icon name="ArrowRight" class="size-4" /></a>
@@ -117,7 +122,7 @@ const values = [
         {companies.map((company, index) => <CompanyCard company={company} index={index} />)}
         <a
           href={url('/contact')}
-          class="group flex flex-col justify-between gap-6 bg-gold-100 p-6 transition-colors hover:bg-gold-400 col-span-2"
+          class:list={['group flex flex-col justify-between gap-6 bg-gold-100 p-6 transition-colors hover:bg-gold-400', partnerSpan.narrow, partnerSpan.wide]}
         >
           <span class="text-sm font-bold text-gold-700 group-hover:text-ink-950">Partner</span>
           <span>
@@ -213,7 +218,7 @@ const values = [
         <p class="mt-6 leading-relaxed text-white/70">
           Our endeavours took flight through the confidence and vision of our prudent managers, who skillfully
           achieved a rare balance between quality and optimal costs. Today, GAMBA GROUP has companies established in{' '}
-          {placesList}.
+          {regionsSentence}.
         </p>
         <ol class="mt-10 divide-y divide-white/10 border-y border-white/10">
           {
@@ -288,7 +293,7 @@ const values = [
       <SectionHeading eyebrow="Gallery" title="On the ground, <em class='text-gold-700'>in the community</em>">
         A look at our operations and the community work we support.
       </SectionHeading>
-      <div class="mt-12 grid gap-4 md:grid-cols-3">
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           visibleAlbums.map((album, index) => (
             <a

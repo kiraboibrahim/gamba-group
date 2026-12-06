@@ -1,7 +1,8 @@
 export const site = {
   name: 'GAMBA GROUP',
   tagline: 'Your trusted business partner',
-  regions: ['East Africa', 'Middle East', 'Asia', 'Europe', 'USA'],
+  // The client's wording and order (1 Dec 2026).
+  regions: ['East Africa', 'Middle East', 'Europe', 'Asia', 'USA'],
   founded: 2014,
   founder: 'Mr Alexandre KIGAMBINEZA',
   description:
@@ -14,6 +15,12 @@ export const site = {
     email: 'gambabusinessgroup@gmail.com',
   },
 };
+
+/** "East Africa, the Middle East, Europe, Asia and the USA" */
+export const regionsSentence = (() => {
+  const names = site.regions.map((region) => (['Middle East', 'USA'].includes(region) ? `the ${region}` : region));
+  return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+})();
 
 export const whatsappLink = (message = 'Hello GAMBA GROUP, I would like to make an enquiry.') =>
   `https://wa.me/${site.contact.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;

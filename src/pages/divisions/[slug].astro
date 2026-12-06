@@ -19,7 +19,7 @@ const next = divisions[(index + 1) % divisions.length];
 const others = divisions.filter((item) => item !== division);
 ---
 
-<Layout title={division.name} description={division.summary}>
+<Layout title={division.title ?? division.name} description={division.summary}>
   <section class="relative overflow-hidden bg-ink-950 pt-20 pb-20 text-white sm:pt-28">
     <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-gold-500/10 blur-3xl"></div>
     <div class="container-page relative">
@@ -31,8 +31,20 @@ const others = divisions.filter((item) => item !== division);
           <span class="grid size-16 place-items-center rounded-2xl bg-gold-500 text-ink-950">
             <Icon name={division.icon} class="size-7" />
           </span>
-          <h1 class="display mt-8 text-4xl leading-tight text-white sm:text-6xl">{division.name}</h1>
-          <p class="mt-6 max-w-2xl text-lg text-white/75">{division.summary}</p>
+          <h1 class="display mt-8 text-4xl leading-tight text-white sm:text-6xl">{division.title ?? division.name}</h1>
+          {
+            division.image ? (
+              <Image
+                src={division.image}
+                alt={`${division.name} site`}
+                width={1200}
+                class="mt-8 aspect-[16/9] w-full max-w-3xl rounded-3xl object-cover"
+                loading="eager"
+              />
+            ) : (
+              <p class="mt-6 max-w-2xl text-lg text-white/75">{division.summary}</p>
+            )
+          }
         </div>
         <span class="display hidden text-8xl leading-none text-white/10 sm:block sm:text-[10rem]">
           {String(index + 1).padStart(2, '0')}
@@ -52,13 +64,46 @@ const others = divisions.filter((item) => item !== division);
           )
         }
         <p class="display text-2xl leading-snug text-ink-950 sm:text-3xl">
-          Talk to us about <em class="text-gold-700">{division.name.toLowerCase()}</em> services and partnerships.
+          {
+            division.headline ?? (
+              <>
+                Talk to us about <em class="text-gold-700">{division.name.toLowerCase()}</em> services and partnerships.
+              </>
+            )
+          }
         </p>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700">
-          Our {division.name.toLowerCase()} team works to the same standard as every GAMBA GROUP company: put the
-          customer first and deliver quality at an optimal cost. Tell us what you need and we will reply with clear
-          next steps.
-        </p>
+        {
+          division.body ? (
+            division.body.map((paragraph) => (
+              <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700">{paragraph}</p>
+            ))
+          ) : (
+            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700">
+              Our {division.name.toLowerCase()} team works to the same standard as every GAMBA GROUP company: put the
+              customer first and deliver quality at an optimal cost. Tell us what you need and we will reply with clear
+              next steps.
+            </p>
+          )
+        }
+        {
+          division.sections?.map((section) => (
+            <div class="mt-12 max-w-2xl border-t border-line pt-10">
+              <h2 class="display text-2xl">{section.title}</h2>
+              {section.body.map((paragraph) => (
+                <p class="mt-4 text-lg leading-relaxed text-ink-700">{paragraph}</p>
+              ))}
+            </div>
+          ))
+        }
+        {
+          division.notes && (
+            <div class="mt-12 max-w-2xl rounded-3xl bg-gold-100 p-6 sm:p-8">
+              {division.notes.map((paragraph) => (
+                <p class="text-[15px] leading-relaxed text-ink-800 [&+p]:mt-3">{paragraph}</p>
+              ))}
+            </div>
+          )
+        }
         {
           album && (
             <a href={albumPath(album)} class="btn-ink mt-10">
