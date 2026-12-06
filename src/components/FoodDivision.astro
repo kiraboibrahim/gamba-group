@@ -1,0 +1,191 @@
+---
+// The Food division page in the client's green-and-yellow theme (mock-up of 3 Dec 2026).
+// Photos are the client's own; claims from the mock-up that we can't back up are left out.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+import { albumPath, visibleAlbums } from '../data/gallery';
+import { whatsappLink } from '../data/site';
+import type { Division } from '../data/divisions';
+import heroPhoto from '../assets/gallery/food/photo-01.jpg';
+import aboutPhoto from '../assets/gallery/food/photo-27.jpg';
+import maizeFlour from '../assets/gallery/food/photo-08.jpg';
+import wheatFlour from '../assets/gallery/food/photo-47.jpg';
+import cookingOil from '../assets/gallery/food/video-14-poster.jpg';
+import factoryPhoto from '../assets/gallery/food/photo-28.jpg';
+import distributionPhoto from '../assets/gallery/food/photo-02.jpg';
+
+interface Props {
+  division: Division;
+}
+
+const { division } = Astro.props;
+const album = visibleAlbums.find((item) => item.slug === division.album);
+const videos = (album?.photos ?? []).filter((item) => item.video).slice(0, 4);
+
+const products = [
+  { name: 'Maize Flour', image: maizeFlour },
+  { name: 'Wheat Flour', image: wheatFlour },
+  { name: 'Cooking Oil', note: 'Cold pressed (organic)', image: cookingOil },
+];
+
+const strengths = [
+  {
+    icon: 'Factory' as const,
+    title: 'Our processing',
+    text: 'Milling and processing facilities for maize flour, wheat flour and cooking oil.',
+    image: factoryPhoto,
+  },
+  {
+    icon: 'Truck' as const,
+    title: 'Wholesale & distribution',
+    text: 'Supply to retail, wholesale and institutional buyers, delivered by the group’s own transport.',
+    image: distributionPhoto,
+  },
+];
+---
+
+<div class="bg-cream">
+  <section class="relative overflow-hidden bg-leaf-900 text-white">
+    <Image
+      src={heroPhoto}
+      alt=""
+      width={1600}
+      loading="eager"
+      class="absolute inset-0 size-full object-cover opacity-35"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-leaf-950 via-leaf-900/85 to-leaf-900/30"></div>
+    <div class="container-page relative pt-14 pb-20 sm:pt-20 sm:pb-28">
+      <a href={url('/divisions')} class="inline-flex items-center gap-2 text-sm text-white/75 hover:text-white">
+        <Icon name="ChevronLeft" class="size-4" /> All divisions
+      </a>
+      <p class="mt-10">
+        <span class="inline-block rounded-md bg-sun-400 px-3 py-1.5 text-sm font-bold tracking-wide text-leaf-950 uppercase">
+          Food Processing Division
+        </span>
+      </p>
+      <h1 class="display mt-6 max-w-3xl text-4xl leading-[1.08] text-white sm:text-6xl">
+        Transforming agricultural resources into <span class="text-sun-400">quality food products</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-white/85">
+        Gamba Group’s Food Processing Division produces maize flour, wheat flour and cooking oil for markets in
+        Uganda, Rwanda and beyond.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#products" class="btn bg-sun-400 text-leaf-950 hover:bg-sun-300">
+          Explore our products <Icon name="ArrowRight" class="size-4" />
+        </a>
+        <a href={url('/contact?division=food&topic=partnership')} class="btn-ghost">Partner with us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow text-leaf-700">About our food division</p>
+        <h2 class="display mt-4 text-3xl leading-[1.1] text-leaf-950 sm:text-[2.75rem]">Adding value to what our farmers grow</h2>
+        <p class="mt-6 text-lg leading-relaxed text-ink-700">
+          As part of Gamba Group, our Food Processing Division runs processing facilities in Uganda and Rwanda, producing
+          maize flour, wheat flour and cooking oil.
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-ink-700">
+          We are committed to adding value to agricultural produce, supporting farmers and supplying quality food
+          products across East and Central Africa.
+        </p>
+      </div>
+      <Image src={aboutPhoto} alt="Our team at a Gamba food processing facility" width={1000} class="aspect-[4/3] w-full rounded-3xl object-cover" data-reveal />
+    </div>
+  </section>
+
+  <section id="products" class="bg-leaf-900 py-20 text-white sm:py-24">
+    <div class="container-page">
+      <p class="eyebrow text-sun-400">Our products</p>
+      <h2 class="display mt-4 text-3xl text-white sm:text-[2.75rem]">From the field to your table</h2>
+      <div class="mt-12 grid gap-5 sm:grid-cols-3">
+        {
+          products.map((product, index) => (
+            <article class="overflow-hidden rounded-3xl bg-white text-ink-950" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+              <Image src={product.image} alt={product.name} width={700} class="aspect-[4/3] w-full object-cover" />
+              <div class="flex items-center justify-between gap-3 p-6">
+                <div>
+                  <h3 class="display text-xl text-leaf-950">{product.name}</h3>
+                  {product.note && <p class="mt-1 text-sm text-ink-700">{product.note}</p>}
+                </div>
+                <a
+                  href={whatsappLink(`Hello GAMBA GROUP, I would like to order ${product.name.toLowerCase()}.`)}
+                  target="_blank"
+                  rel="noopener"
+                  class="btn shrink-0 bg-sun-400 px-4 py-2 text-leaf-950 hover:bg-sun-300"
+                >
+                  Order
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24">
+    <div class="container-page grid gap-6 lg:grid-cols-2">
+      {
+        strengths.map((item, index) => (
+          <article class="overflow-hidden rounded-3xl border border-leaf-100 bg-white" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+            <div class="flex items-center gap-3 bg-leaf-900 px-6 py-4 text-white">
+              <Icon name={item.icon} class="size-5 text-sun-400" />
+              <h3 class="font-bold text-white">{item.title}</h3>
+            </div>
+            <Image src={item.image} alt="" width={900} class="aspect-[16/9] w-full object-cover" />
+            <p class="p-6 text-ink-700">{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    album && videos.length > 0 && (
+      <section class="pb-20 sm:pb-24">
+        <div class="container-page">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 class="display text-2xl text-leaf-950 sm:text-3xl">See our food division at work</h2>
+            <a href={albumPath(album)} class="font-semibold text-leaf-700 hover:text-leaf-900">
+              All photos and videos →
+            </a>
+          </div>
+          <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {videos.map((item) => (
+              <a href={albumPath(album)} class="group relative block overflow-hidden rounded-2xl">
+                <Image src={item.image} alt={item.caption} width={500} class="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span class="absolute inset-0 grid place-items-center bg-leaf-950/25">
+                  <span class="grid size-12 place-items-center rounded-full bg-white/90 text-leaf-950">
+                    <Icon name="Play" class="ml-0.5 size-5" />
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bg-leaf-950 py-16 text-white">
+    <div class="container-page flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+      <div>
+        <p class="display text-2xl text-white sm:text-3xl">Growing together for a food-secure Africa</p>
+        <p class="mt-2 text-white/80">Talk to our food division about supply, distribution or partnership.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={url('/contact?division=food&topic=partnership')} class="btn bg-sun-400 text-leaf-950 hover:bg-sun-300">
+          Become a distributor <Icon name="ArrowRight" class="size-4" />
+        </a>
+        <a href={whatsappLink('Hello GAMBA GROUP, I would like to talk to the food division.')} target="_blank" rel="noopener" class="btn-whatsapp">
+          <Icon name="MessageCircle" class="size-4" /> WhatsApp us
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -16,6 +16,14 @@
   --color-ivory: #f7f4ee;
   --color-ivory-dark: #ece5d6;
   --color-line: #e3dccd;
+  /* Food division theme, from the client's mock-up (3 Dec 2026). */
+  --color-leaf-950: #0b2e19;
+  --color-leaf-900: #0f3d22;
+  --color-leaf-700: #1d6b35;
+  --color-leaf-100: #e6f2e3;
+  --color-sun-400: #f7c325;
+  --color-sun-300: #fbd85c;
+  --color-cream: #fbf8ef;
   /* WhatsApp green dark enough for white text. */
   --color-whatsapp: #11793f;
   --color-whatsapp-dark: #0c6533;
