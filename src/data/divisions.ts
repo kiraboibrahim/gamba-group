@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { IconName } from '../lib/icons';
+import humanitarianSchool from '../assets/gallery/humanitarian/photo-05.jpg';
 import miningSite from '../assets/gallery/mining/photo-09.jpg';
 
 export interface Division {
@@ -15,6 +16,8 @@ export interface Division {
   title?: string;
   /** Picture under the page heading. */
   image?: ImageMetadata;
+  /** Picture behind the page heading. */
+  background?: ImageMetadata;
   /** Opening line of the page; a general enquiry line when unset. */
   headline?: string;
   /** Paragraphs under the headline; a general paragraph when unset. */
@@ -24,7 +27,7 @@ export interface Division {
   notes?: string[];
 }
 
-// Mining, Transport and Healthcare text is the client's (1 and 3 Dec 2026); the other summaries are drafts.
+// Mining, Food, Transport, Healthcare and Humanitarian text is the client's (1 and 3 Dec 2026); the other summaries are drafts.
 export const divisions: Division[] = [
   {
     slug: 'mining',
@@ -72,7 +75,7 @@ export const divisions: Division[] = [
     slug: 'food',
     name: 'Food',
     icon: 'Wheat',
-    summary: 'Quality food and household products, made and sold under trusted brands.',
+    summary: 'Transforming agricultural resources into quality food products.',
     album: 'food',
   },
   {
@@ -128,7 +131,15 @@ export const divisions: Division[] = [
     slug: 'humanitarian',
     name: 'Humanitarian',
     icon: 'HandHeart',
-    summary: 'Community and charity work through ARIAGAMBA Adoption of the Heart.',
+    summary: 'Humanitarian assistance, community empowerment and sustainable development through the Adoption of the Heart Program.',
     album: 'humanitarian',
+    background: humanitarianSchool,
+    headline: 'Adoption of the Heart Program.',
+    body: [
+      'The Adoption of the Heart Program is a commitment to humanitarian assistance, community empowerment, and sustainable development, undertaken by Gamba Group.',
+      '10% of the Net Profit of Gamba Business Group Mining S.A. is given to help children in Uganda and DRC. We have started with Uganda and DRC because of our presence in said countries, but we plan on spreading our footprint to South Sudan, Somalia, Central African Republic, Palestine, and Syria.',
+      'We help through scholarships paid directly to the school accounts, school building, community medical outreach, health care access, and medical assistance activities. Food assistance, livelihood support, and initiatives that help vulnerable households.',
+      'Community development through access to clean water, sanitation, community infrastructure, and sustainable development.',
+    ],
   },
 ];

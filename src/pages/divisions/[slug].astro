@@ -27,6 +27,14 @@ const ownDesign = division.slug === 'food';
   {!ownDesign && (
   <>
   <section class="relative overflow-hidden bg-ink-950 pt-20 pb-20 text-white sm:pt-28">
+    {
+      division.background && (
+        <>
+          <Image src={division.background} alt="" width={1600} loading="eager" class="absolute inset-0 size-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/75 to-ink-950/40" />
+        </>
+      )
+    }
     <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-gold-500/10 blur-3xl"></div>
     <div class="container-page relative">
       <a href={url('/divisions')} class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">

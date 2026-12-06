@@ -1,6 +1,7 @@
 ---
 import { url } from '../lib/url';
 import Logo from './Logo.astro';
+import SocialLinks from './SocialLinks.astro';
 import { nav, regionsSentence, site, telLink, whatsappLink } from '../data/site';
 import { divisions } from '../data/divisions';
 
@@ -21,6 +22,7 @@ const year = new Date().getFullYear();
       <p class="mt-6 max-w-xs text-sm leading-relaxed">
         Established in {site.founded} by {site.founder}. Companies in {regionsSentence}.
       </p>
+      <SocialLinks class="mt-6" />
     </div>
 
     <div>

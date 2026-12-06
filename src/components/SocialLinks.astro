@@ -1,0 +1,33 @@
+---
+import { siInstagram, siTiktok, siYoutube } from 'simple-icons';
+import { socials } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+
+const icons = { TikTok: siTiktok, Instagram: siInstagram, YouTube: siYoutube };
+const links = socials.filter((social) => social.url);
+---
+
+{
+  links.length > 0 && (
+    <ul class:list={['flex gap-3', Astro.props.class]}>
+      {links.map((social) => (
+        <li>
+          <a
+            href={social.url}
+            target="_blank"
+            rel="noopener"
+            aria-label={social.name}
+            class="grid size-11 place-items-center rounded-full border border-white/15 text-gold-400 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-ink-950"
+          >
+            <svg viewBox="0 0 24 24" class="size-5 fill-current" aria-hidden="true">
+              <path d={icons[social.name].path} />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

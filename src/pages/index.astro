@@ -23,7 +23,7 @@ const facts = [
 ];
 
 // Mining and Humanitarian take two columns so the ten tiles fill four even rows.
-const featured = new Set(['mining', 'humanitarian']);
+const featured = new Set(['mining', 'food']);
 const [founder] = team;
 const leaders = team.slice(0, 3);
 // The partner tile fills whatever is left of the last row of companies (two columns on phones, four on wide screens).
@@ -32,7 +32,6 @@ const partnerSpan = {
   wide: ['lg:col-span-4', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-1'][companies.length % 4],
 };
 const humanitarian = albums.find((album) => album.slug === 'humanitarian')!;
-const foundations = companies.filter((company) => company.division === 'humanitarian');
 const values = [
   { title: 'Customer first', text: 'We put customers’ needs first and go beyond assistance.' },
   { title: 'Quality at optimal cost', text: 'A rare balance, achieved through prudent management.' },
@@ -274,8 +273,9 @@ const values = [
           Growing <em class="text-gold-400">with our communities</em>
         </h2>
         <p class="mt-6 text-white/80">
-          Through {foundations.map((company) => company.name).join(' and ')}, GAMBA GROUP supports schools, children
-          and families in the communities where we work.
+          Through the Adoption of the Heart Program, 10% of the net profit of Gamba Business Group Mining S.A. goes to
+          helping children in Uganda and DRC: scholarships, school building, medical outreach and support for
+          vulnerable households.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={url('/gallery/humanitarian')} class="btn-gold">

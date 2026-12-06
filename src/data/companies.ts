@@ -24,18 +24,24 @@ export interface Company {
 // The client's list of 1 Dec 2026, grouped by country in the order they sent it.
 export const companies: Company[] = [
   { name: 'GAMBA Logistics Co. Ltd', sector: 'Logistics', country: 'Rwanda', division: 'transport', logo: gambaLogistics },
-  { name: 'GAMBA BUSINESS GROUP Ltd', country: 'Rwanda', logo: gambaBusinessGroupLtd },
+  {
+    name: 'GAMBA BUSINESS GROUP Ltd',
+    sector: 'Food processing',
+    country: 'Rwanda',
+    division: 'food',
+    logo: gambaBusinessGroupLtd,
+  },
   { name: 'Ariana Trading International (Rwanda) Ltd', sector: 'Trading', country: 'Rwanda', logo: arianaTrading },
   {
     name: 'ARIAGAMBA Investments Company (U) Ltd',
-    sector: 'Food & household products',
+    sector: 'Food processing',
     country: 'Uganda',
     division: 'food',
     logo: ariagambaInvestments,
   },
   {
     name: 'ARIAGAMBA Adoption of the Heart',
-    sector: 'Foundation',
+    sector: 'Humanitarian program',
     country: 'DR Congo',
     division: 'humanitarian',
     logo: adoptionOfTheHeart,

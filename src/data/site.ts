@@ -34,3 +34,10 @@ export const nav = [
   { href: '/team', label: 'Team' },
   { href: '/gallery', label: 'Gallery' },
 ];
+
+// Accounts the client is setting up (6 Dec 2026). Each one shows on the site once its address is filled in.
+export const socials = [
+  { name: 'TikTok', url: '' },
+  { name: 'Instagram', url: '' },
+  { name: 'YouTube', url: '' },
+] as const;

@@ -1,5 +1,5 @@
 ---
-// The Food division page in the client's green-and-yellow theme (mock-up of 3 Dec 2026).
+// The Food division page in the client's dark green, gold and white theme (mock-up and copy of 3 Dec 2026).
 // Photos are the client's own; claims from the mock-up that we can't back up are left out.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -11,7 +11,6 @@ import heroPhoto from '../assets/gallery/food/photo-01.jpg';
 import aboutPhoto from '../assets/gallery/food/photo-27.jpg';
 import maizeFlour from '../assets/gallery/food/photo-08.jpg';
 import wheatFlour from '../assets/gallery/food/photo-47.jpg';
-import cookingOil from '../assets/gallery/food/video-14-poster.jpg';
 import factoryPhoto from '../assets/gallery/food/photo-28.jpg';
 import distributionPhoto from '../assets/gallery/food/photo-02.jpg';
 
@@ -23,23 +22,23 @@ const { division } = Astro.props;
 const album = visibleAlbums.find((item) => item.slug === division.album);
 const videos = (album?.photos ?? []).filter((item) => item.video).slice(0, 4);
 
+// The client's product list (3 Dec 2026).
 const products = [
-  { name: 'Maize Flour', image: maizeFlour },
-  { name: 'Wheat Flour', image: wheatFlour },
-  { name: 'Cooking Oil', note: 'Cold pressed (organic)', image: cookingOil },
+  { title: 'We produce', items: ['Water', 'Maize flour', 'Milk'], image: maizeFlour },
+  { title: 'We import', items: ['Sugar', 'Rice', 'Palm oil', 'Wheat flour', 'Salt'], image: wheatFlour },
 ];
 
 const strengths = [
   {
     icon: 'Factory' as const,
     title: 'Our processing',
-    text: 'Milling and processing facilities for maize flour, wheat flour and cooking oil.',
+    text: 'Investments in processing technology, manufacturing infrastructure and quality management.',
     image: factoryPhoto,
   },
   {
     icon: 'Truck' as const,
     title: 'Wholesale & distribution',
-    text: 'Supply to retail, wholesale and institutional buyers, delivered by the group’s own transport.',
+    text: 'Reliable distribution of quality food products to domestic and international markets.',
     image: distributionPhoto,
   },
 ];
@@ -61,15 +60,15 @@ const strengths = [
       </a>
       <p class="mt-10">
         <span class="inline-block rounded-md bg-sun-400 px-3 py-1.5 text-sm font-bold tracking-wide text-leaf-950 uppercase">
-          Food Processing Division
+          Food Division
         </span>
       </p>
       <h1 class="display mt-6 max-w-3xl text-4xl leading-[1.08] text-white sm:text-6xl">
         Transforming agricultural resources into <span class="text-sun-400">quality food products</span>
       </h1>
       <p class="mt-6 max-w-2xl text-lg text-white/85">
-        Gamba Group’s Food Processing Division produces maize flour, wheat flour and cooking oil for markets in
-        Uganda, Rwanda and beyond.
+        Gamba Group Food Division is composed of Gamba Business Group Ltd, Rwanda, and Ariagamba Investments Company
+        (U) Ltd, Uganda.
       </p>
       <div class="mt-10 flex flex-wrap gap-3">
         <a href="#products" class="btn bg-sun-400 text-leaf-950 hover:bg-sun-300">
@@ -84,14 +83,18 @@ const strengths = [
     <div class="container-page grid items-center gap-10 lg:grid-cols-2">
       <div data-reveal>
         <p class="eyebrow text-leaf-700">About our food division</p>
-        <h2 class="display mt-4 text-3xl leading-[1.1] text-leaf-950 sm:text-[2.75rem]">Adding value to what our farmers grow</h2>
+        <h2 class="display mt-4 text-3xl leading-[1.1] text-leaf-950 sm:text-[2.75rem]">Agricultural value, industrial development and food security</h2>
         <p class="mt-6 text-lg leading-relaxed text-ink-700">
-          As part of Gamba Group, our Food Processing Division runs processing facilities in Uganda and Rwanda, producing
-          maize flour, wheat flour and cooking oil.
+          We are committed to delivering quality processed food products through modern manufacturing, responsible
+          sourcing, stringent quality control, and reliable distribution.
         </p>
         <p class="mt-4 text-lg leading-relaxed text-ink-700">
-          We are committed to adding value to agricultural produce, supporting farmers and supplying quality food
-          products across East and Central Africa.
+          Our food processing division represents our commitment to agricultural value, industrial development, and food
+          security.
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-ink-700">
+          Through investments in processing technology, manufacturing infrastructure, and quality management, we aim to
+          transform agricultural raw materials into quality food products for domestic and international markets.
         </p>
       </div>
       <Image src={aboutPhoto} alt="Our team at a Gamba food processing facility" width={1000} class="aspect-[4/3] w-full rounded-3xl object-cover" data-reveal />
@@ -102,24 +105,30 @@ const strengths = [
     <div class="container-page">
       <p class="eyebrow text-sun-400">Our products</p>
       <h2 class="display mt-4 text-3xl text-white sm:text-[2.75rem]">From the field to your table</h2>
-      <div class="mt-12 grid gap-5 sm:grid-cols-3">
+      <div class="mt-12 grid gap-5 lg:grid-cols-2">
         {
-          products.map((product, index) => (
+          products.map((group, index) => (
             <article class="overflow-hidden rounded-3xl bg-white text-ink-950" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
-              <Image src={product.image} alt={product.name} width={700} class="aspect-[4/3] w-full object-cover" />
-              <div class="flex items-center justify-between gap-3 p-6">
-                <div>
-                  <h3 class="display text-xl text-leaf-950">{product.name}</h3>
-                  {product.note && <p class="mt-1 text-sm text-ink-700">{product.note}</p>}
-                </div>
-                <a
-                  href={whatsappLink(`Hello GAMBA GROUP, I would like to order ${product.name.toLowerCase()}.`)}
-                  target="_blank"
-                  rel="noopener"
-                  class="btn shrink-0 bg-sun-400 px-4 py-2 text-leaf-950 hover:bg-sun-300"
-                >
-                  Order
-                </a>
+              <Image src={group.image} alt="" width={900} class="aspect-[16/9] w-full object-cover" />
+              <div class="p-6 sm:p-8">
+                <h3 class="display text-2xl text-leaf-950">{group.title}</h3>
+                <ul class="mt-4 divide-y divide-leaf-100">
+                  {group.items.map((item) => (
+                    <li class="flex items-center justify-between gap-3 py-3">
+                      <span class="flex items-center gap-3 font-semibold">
+                        <span class="size-2 rounded-full bg-sun-400" /> {item}
+                      </span>
+                      <a
+                        href={whatsappLink(`Hello GAMBA GROUP, I would like to order ${item.toLowerCase()}.`)}
+                        target="_blank"
+                        rel="noopener"
+                        class="btn shrink-0 bg-sun-400 px-4 py-1.5 text-sm text-leaf-950 hover:bg-sun-300"
+                      >
+                        Order
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </article>
           ))
