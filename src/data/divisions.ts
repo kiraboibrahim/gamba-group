@@ -47,8 +47,8 @@ export const divisions: Division[] = [
         title: 'Coltan',
         body: [
           'Coltan is an important mineral resource in the global supply chain for tantalum, a metal valued for its specialised applications across electronics, industrial technology, aerospace, and other advanced industries.',
-          'We obtain coltan from our mines in Kalemie, Tanganyika province, DRC, where we hold mining concessions from the government of DRC.',
-          'We have a monthly production capacity of 20 tons with a future projection of 60 tons per month.',
+          'We obtain coltan from our mines in Territoire Kalemie and Territoire Nyunzu, Tanganyika Province, DRC, where we hold mining concessions from the government of DRC.',
+          'We have a monthly production capacity of 100 tons with a future projection of 500 tons per month.',
         ],
       },
       {

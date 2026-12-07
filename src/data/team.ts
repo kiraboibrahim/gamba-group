@@ -1,8 +1,11 @@
 import type { ImageMetadata } from 'astro';
 import chiefAccountant from '../assets/team/ca-mukulu.jpg';
+import chiefAuditExecutive from '../assets/team/cae-uwera.jpg';
 import ceo from '../assets/team/ceo-florentine.jpg';
+import telecomCeo from '../assets/team/ceo-kwizera.jpg';
 import securityDirector from '../assets/team/dos-samson.jpg';
 import humanResources from '../assets/team/hr-tombola.jpg';
+import internationalTrade from '../assets/team/itl-kaliza.jpg';
 import logistics from '../assets/team/lg-solange.jpg';
 import legalAffairs from '../assets/team/lw-muruba.jpg';
 import managingDirector from '../assets/team/md-imani.jpg';
@@ -22,12 +25,16 @@ export interface Member {
 const mining = 'GAMBA BUSINESS GROUP Mining Congo S.A';
 
 // Order is the order shown on the Team page; cards are numbered from it.
+// The first six lead the page in the client's order of 7 Dec 2026.
 // Gaspard Twagirimana, Chantal Nabintu and Brian M Muthiani left the group (client, 1 Dec 2026).
 export const team: Member[] = [
   { name: 'Mr Alexandre KIGAMBINEZA', role: 'Group Founder & Owner, President Managing Director', photo: founder },
   { name: 'Florentine MUSABYIMANA', role: 'Chief Executive Officer', photo: ceo },
+  { name: 'Martine UWANGARAMBE', role: 'Co-Partner & Sales Director', photo: salesDirector },
+  { name: 'Cécile UWERA', role: 'Co-Partner & Chief Audit Executive', photo: chiefAuditExecutive },
+  { name: 'Jean Claude KWIZERA', role: 'Co-Partner & Chief Executive Officer, Telecom & Media Division', photo: telecomCeo },
+  { name: 'Gloria KALIZA', role: 'Head of International Trade & Logistics', photo: internationalTrade },
   { name: 'Aron IMANI Mulumeoderhwa', role: 'Managing Director', organization: mining, photo: managingDirector },
-  { name: 'Martine UWANGARAMBE', role: 'Co-Partner & Sales Director', organization: mining, photo: salesDirector },
   { name: 'Samson NYEMBO Kamulete', role: 'Director of Security', organization: mining, photo: securityDirector },
   { name: 'Hassan TOMBOLA Mouve', role: 'Head of Human Resources', organization: mining, photo: humanResources },
   { name: 'Solange MBONIMPA', role: 'Head of Logistics', organization: mining, photo: logistics },
