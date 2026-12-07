@@ -11,6 +11,7 @@ import heroPhoto from '../assets/gallery/food/photo-01.jpg';
 import aboutPhoto from '../assets/gallery/food/photo-27.jpg';
 import maizeFlour from '../assets/gallery/food/photo-08.jpg';
 import wheatFlour from '../assets/gallery/food/photo-47.jpg';
+import cookingOil from '../assets/gallery/food/video-14-poster.jpg';
 import factoryPhoto from '../assets/gallery/food/photo-28.jpg';
 import distributionPhoto from '../assets/gallery/food/photo-02.jpg';
 
@@ -26,6 +27,13 @@ const videos = (album?.photos ?? []).filter((item) => item.video).slice(0, 4);
 const products = [
   { title: 'We produce', items: ['Water', 'Maize flour', 'Milk'], image: maizeFlour },
   { title: 'We import', items: ['Sugar', 'Rice', 'Palm oil', 'Wheat flour', 'Salt'], image: wheatFlour },
+];
+
+// The picture cards from the first version, which the client asked to keep under the lists (7 Dec 2026).
+const featured = [
+  { name: 'Maize Flour', image: maizeFlour },
+  { name: 'Wheat Flour', image: wheatFlour },
+  { name: 'Cooking Oil', note: 'Cold pressed (organic)', image: cookingOil },
 ];
 
 const strengths = [
@@ -129,6 +137,29 @@ const strengths = [
                     </li>
                   ))}
                 </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="mt-5 grid gap-5 sm:grid-cols-3">
+        {
+          featured.map((product, index) => (
+            <article class="overflow-hidden rounded-3xl bg-white text-ink-950" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+              <Image src={product.image} alt={product.name} width={700} class="aspect-[4/3] w-full object-cover" />
+              <div class="flex items-center justify-between gap-3 p-6">
+                <div>
+                  <h3 class="display text-xl text-leaf-950">{product.name}</h3>
+                  {product.note && <p class="mt-1 text-sm text-ink-700">{product.note}</p>}
+                </div>
+                <a
+                  href={whatsappLink(`Hello GAMBA GROUP, I would like to order ${product.name.toLowerCase()}.`)}
+                  target="_blank"
+                  rel="noopener"
+                  class="btn shrink-0 bg-sun-400 px-4 py-2 text-leaf-950 hover:bg-sun-300"
+                >
+                  Order
+                </a>
               </div>
             </article>
           ))
