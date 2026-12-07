@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import adoptionOfTheHeart from '../assets/logos/companies/ariagamba-adoption-of-the-heart.png';
 import ariagambaInvestments from '../assets/logos/companies/ariagamba-investments.png';
 import ariagambaTelecom from '../assets/logos/companies/ariagamba-telecom-congo.png';
 import arianaTrading from '../assets/logos/companies/ariana-trading-international.png';
@@ -38,13 +37,6 @@ export const companies: Company[] = [
     country: 'Uganda',
     division: 'food',
     logo: ariagambaInvestments,
-  },
-  {
-    name: 'ARIAGAMBA Adoption of the Heart',
-    sector: 'Humanitarian program',
-    country: 'DR Congo',
-    division: 'humanitarian',
-    logo: adoptionOfTheHeart,
   },
   {
     name: 'GAMBA Civil Engineering Congo S.A',
