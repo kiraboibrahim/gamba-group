@@ -55,7 +55,7 @@ export const divisions: Division[] = [
         title: 'Gold',
         body: [
           "Gold remains one of the world's most recognised precious metals, serving investment, industrial, jewellery, and financial markets.",
-          'Our gold is sourced from our mines, over which we hold mining concessions from the government of DRC. Our mines are located in Kalemie, Tanganyika province, DRC.',
+          'Our gold is sourced from our mines, over which we hold mining concessions from the government of DRC. Our mines are located in Tanganyika province, DRC.',
           'We aim to establish professional commercial relationships through transparent engagement, verifiable product information, appropriate documentation, and responsible mining practices.',
         ],
       },

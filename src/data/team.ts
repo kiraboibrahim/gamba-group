@@ -11,7 +11,9 @@ import legalAffairs from '../assets/team/lw-muruba.jpg';
 import managingDirector from '../assets/team/md-imani.jpg';
 import founder from '../assets/team/pmd-kigambineza.jpg';
 import salesDirector from '../assets/team/sd-partner.jpg';
+import siteSupervisorBarhanya from '../assets/team/sp-barhanya.jpg';
 import siteSupervisor from '../assets/team/sp-kimenyi.jpg';
+import siteSupervisorStyven from '../assets/team/sp-styven.jpg';
 import technicalOfficer from '../assets/team/tk-rugina.jpg';
 
 export interface Member {
@@ -42,4 +44,6 @@ export const team: Member[] = [
   { name: 'Serge MUKULU CHIMANUKA', role: 'Chief Accountant', organization: mining, photo: chiefAccountant },
   { name: 'Elie MARUBA MURHABAZI', role: 'Director of Legal Affairs', organization: mining, photo: legalAffairs },
   { name: 'Emily KIMENYI', role: 'Mining Site Supervisor', organization: mining, photo: siteSupervisor },
+  { name: 'Styven Midas Melchisedek', role: 'Mining Site Supervisor', organization: mining, photo: siteSupervisorStyven },
+  { name: 'Barhanya Bashizi Christophe', role: 'Mining Supervisor Site A', organization: mining, photo: siteSupervisorBarhanya },
 ];
